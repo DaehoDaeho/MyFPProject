@@ -1,0 +1,19 @@
+{
+    "name": "turdevstudios.LowPolyWeaponKit.Editor",
+    "rootNamespace": "turdevstudios.LowPolyWeaponKit.Editor",
+    "references": [
+        "turdevstudios.LowPolyWeaponKit",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,6 @@
+﻿<Solution>
+  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="turdevstudios.LowPolyWeaponKit.csproj" />
+  <Project Path="Assembly-CSharp-Editor.csproj" />
+  <Project Path="turdevstudios.LowPolyWeaponKit.Editor.csproj" />
+</Solution>

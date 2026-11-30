@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 4c53805f3eec52541a78aa9eff970c4e
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 9100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 421188
+  packageName: Low Poly Weapon Kit
+  packageVersion: 1.0
+  assetPath: Assets/turdevstudios/LowPolyWeaponKit/Weapons/Rifle/FPS_Rifle.controller
+  uploadId: 1029022

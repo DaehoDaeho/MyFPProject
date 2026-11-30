@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a832ad7044f325647ac6204e46387d43, type: 3}
+  m_Name: ATT_VerticalGrip
+  m_EditorClassIdentifier: 
+  id: ATT_VerticalGrip
+  displayName: Vertical Grip
+  description: Classic vertical foregrip.
+  slot: 2
+  icon: {fileID: 21300000, guid: 3720805e91e20a44ba428f4e656b6cf4, type: 3}
+  equipSound: {fileID: 8300000, guid: 89875019d5cf1a24aaed841729428150, type: 3}
+  prefab: {fileID: 4188631633395245566, guid: 775d78262a50a1f45a12d405d4b8a4e8, type: 3}
+  statModifiers:
+    damage: 0
+    range: 0
+    accuracy: 0
+    recoilControl: 8
+    handling: -4
+    mobility: -2
+  magazineCapacity: 0
+  magnification: 1
+  eyeRelief: 0.15
+  scopeOverlay: 0
+  overlayReticle: 0
+  aimRecoilScale: 1
+  verticalRecoil: 0.82
+  horizontalRecoil: 0.95
+  suppressor: 0
+  hiddenParts: []

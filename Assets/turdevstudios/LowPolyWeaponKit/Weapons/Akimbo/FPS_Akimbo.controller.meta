@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: c5830e11946bbed43a8e4fa46b9e1d1f
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 9100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 421188
+  packageName: Low Poly Weapon Kit
+  packageVersion: 1.0
+  assetPath: Assets/turdevstudios/LowPolyWeaponKit/Weapons/Akimbo/FPS_Akimbo.controller
+  uploadId: 1029022

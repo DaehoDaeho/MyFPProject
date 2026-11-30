@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a832ad7044f325647ac6204e46387d43, type: 3}
+  m_Name: ATT_RifleMag_Extended
+  m_EditorClassIdentifier: 
+  id: ATT_RifleMag_Extended
+  displayName: 40-Round Magazine
+  description: Extended polymer magazine.
+  slot: 4
+  icon: {fileID: 21300000, guid: bd95aca7c990f4446be46e841a45b8dc, type: 3}
+  equipSound: {fileID: 8300000, guid: a13a707999a0f774b90a845373158e39, type: 3}
+  prefab: {fileID: 6864397141244621204, guid: d2a1dd6299900544094eb1ab7924d236, type: 3}
+  statModifiers:
+    damage: 0
+    range: 0
+    accuracy: 0
+    recoilControl: 0
+    handling: -5
+    mobility: -3
+  magazineCapacity: 40
+  magnification: 1
+  eyeRelief: 0.15
+  scopeOverlay: 0
+  overlayReticle: 0
+  aimRecoilScale: 1
+  verticalRecoil: 1
+  horizontalRecoil: 1
+  suppressor: 0
+  hiddenParts: []

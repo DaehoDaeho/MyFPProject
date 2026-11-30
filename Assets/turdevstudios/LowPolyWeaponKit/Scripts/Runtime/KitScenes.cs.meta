@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 545e65c1474905f44a8ffcf83d935520
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 421188
+  packageName: Low Poly Weapon Kit
+  packageVersion: 1.0
+  assetPath: Assets/turdevstudios/LowPolyWeaponKit/Scripts/Runtime/KitScenes.cs
+  uploadId: 1029022

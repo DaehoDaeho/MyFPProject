@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: b645b9fc2bdba504fb997b2ee35edf0b
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 421188
+  packageName: Low Poly Weapon Kit
+  packageVersion: 1.0
+  assetPath: Assets/turdevstudios/LowPolyWeaponKit/Scripts/Runtime/FPS/DemoTarget.cs
+  uploadId: 1029022

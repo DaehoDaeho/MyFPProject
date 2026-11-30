@@ -1,0 +1,102 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4810ee89f3d9212469d41da1518d7f85, type: 3}
+  m_Name: WPN_Pistol
+  m_EditorClassIdentifier: 
+  id: pistol
+  displayName: Pistol
+  description: Polymer frame 9mm pistol with an accessory rail and optic cut.
+  icon: {fileID: 21300000, guid: 1d691815c36c2304d9e04de1782e9fde, type: 3}
+  gunsmithPrefab: {fileID: 9161961965014875498, guid: 7515134c48fcbc048afb7ceda7df4e27, type: 3}
+  fpsPrefab: {fileID: 1493913645484354677, guid: 537742557d95dad4895652c6fbcd9ee1, type: 3}
+  baseStats:
+    damage: 35
+    range: 30
+    accuracy: 55
+    recoilControl: 60
+    handling: 85
+    mobility: 90
+  magazineCapacity: 15
+  customizable: 1
+  allowAim: 1
+  aimMode: 0
+  zoomMagnification: 1.3
+  zoomTilt: 20
+  aimSpreadMultiplier: 0.12
+  ironMagnification: 1.1
+  ironEyeRelief: 0.26
+  aimTime: 0.16
+  verticalKick: 2.1
+  horizontalKick: 0.55
+  climbPerShot: 0
+  recoilRecovery: 8
+  aimRecoilMultiplier: 0.8
+  shakeStrength: 0.75
+  fireSounds:
+  - {fileID: 8300000, guid: 29e9486c92ebc57408a46270bb1f6981, type: 3}
+  - {fileID: 8300000, guid: ac8247e48a7ce8748913d3018249aea8, type: 3}
+  - {fileID: 8300000, guid: a4e5c2c228193174c8bc85d822c8b18b, type: 3}
+  suppressedFireSounds:
+  - {fileID: 8300000, guid: f25f56cbc81c5ef4a97f90e9dadb5767, type: 3}
+  - {fileID: 8300000, guid: 3257ffe5cd951284eb1c3a05d283a2ae, type: 3}
+  - {fileID: 8300000, guid: 253e2afe1ce618a40960f84c3f6b25a3, type: 3}
+  dryFireSound: {fileID: 8300000, guid: 2ddf093faaddfdf4c93674a247538777, type: 3}
+  magOutSound: {fileID: 8300000, guid: 195d47db1721f5b4397fe2b2aa59ef55, type: 3}
+  magInSound: {fileID: 8300000, guid: a13a707999a0f774b90a845373158e39, type: 3}
+  boltReleaseSound: {fileID: 8300000, guid: 425b3606dacbd624b83b8a89a8d29644, type: 3}
+  attachmentRemoveSound: {fileID: 8300000, guid: d24b5b6e8f4f399439ae1499433bbc8e, type: 3}
+  magOutTime: 0.33
+  magInTime: 1.33
+  boltReleaseTime: 1.66
+  reloadSoundCount: 1
+  fireVolume: 0.8
+  suppressedVolume: 0.32
+  slots:
+  - slot: 0
+    socketName: Socket_Optic
+    defaultLabel: Iron Sights
+    defaultParts: []
+    attachments:
+    - {fileID: 11400000, guid: 0ec5504dce5737646bc22f9ea777148c, type: 2}
+  - slot: 1
+    socketName: Socket_Muzzle
+    defaultLabel: None
+    defaultParts: []
+    attachments:
+    - {fileID: 11400000, guid: bbcba51b289abb24b9f914165751d0a7, type: 2}
+    - {fileID: 11400000, guid: f660669f72ba4b3478c500a5edf7bb47, type: 2}
+  - slot: 2
+    socketName: Socket_Rail
+    defaultLabel: None
+    defaultParts: []
+    attachments:
+    - {fileID: 11400000, guid: cb3747cb59b1f344c958235fa2673e0d, type: 2}
+    - {fileID: 11400000, guid: 43c884075b2c8ef4dbf4f361e290bd2e, type: 2}
+  - slot: 4
+    socketName: Magazine
+    defaultLabel: 15-Round Magazine
+    defaultParts:
+    - Magazine
+    attachments:
+    - {fileID: 11400000, guid: 60481daa0ba15bf488e356069c38726a, type: 2}
+  finishMaterials:
+  - LPWK_Pistol_Frame_Tan
+  - LPWK_Att_Tan
+  finishes:
+  - name: Coyote
+    color: {r: 0.56, g: 0.46, b: 0.33, a: 1}
+  - name: Black
+    color: {r: 0.13, g: 0.13, b: 0.14, a: 1}
+  - name: Wolf Gray
+    color: {r: 0.43, g: 0.44, b: 0.45, a: 1}
+  - name: OD Green
+    color: {r: 0.33, g: 0.36, b: 0.24, a: 1}

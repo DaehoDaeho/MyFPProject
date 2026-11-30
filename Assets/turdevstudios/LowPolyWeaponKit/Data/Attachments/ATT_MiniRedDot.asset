@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a832ad7044f325647ac6204e46387d43, type: 3}
+  m_Name: ATT_MiniRedDot
+  m_EditorClassIdentifier: 
+  id: ATT_MiniRedDot
+  displayName: Mini Red Dot
+  description: Slide mounted mini reflex sight.
+  slot: 0
+  icon: {fileID: 21300000, guid: e589c0b2065b95144a2e889ddfba4d0c, type: 3}
+  equipSound: {fileID: 8300000, guid: bb253415ece6f62489a6e5568430148b, type: 3}
+  prefab: {fileID: 8088323481258377388, guid: 658bc947484c1ab4792bf6f6f02788d4, type: 3}
+  statModifiers:
+    damage: 0
+    range: 0
+    accuracy: 6
+    recoilControl: 0
+    handling: -2
+    mobility: 0
+  magazineCapacity: 0
+  magnification: 1.2
+  eyeRelief: 0.26
+  scopeOverlay: 0
+  overlayReticle: 0
+  aimRecoilScale: 0.9
+  verticalRecoil: 1
+  horizontalRecoil: 1
+  suppressor: 0
+  hiddenParts: []

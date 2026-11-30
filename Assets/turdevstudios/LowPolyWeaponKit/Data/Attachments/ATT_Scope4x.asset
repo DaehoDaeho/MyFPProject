@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a832ad7044f325647ac6204e46387d43, type: 3}
+  m_Name: ATT_Scope4x
+  m_EditorClassIdentifier: 
+  id: ATT_Scope4x
+  displayName: 4x Tactical Scope
+  description: Medium range riflescope on a pair of rings.
+  slot: 0
+  icon: {fileID: 21300000, guid: bf4ca1381f38200418adda8344a3775b, type: 3}
+  equipSound: {fileID: 8300000, guid: bb253415ece6f62489a6e5568430148b, type: 3}
+  prefab: {fileID: 4423128544240343780, guid: 64f6a5c1e2f720748821059656232558, type: 3}
+  statModifiers:
+    damage: 0
+    range: 10
+    accuracy: 12
+    recoilControl: 0
+    handling: -10
+    mobility: -4
+  magazineCapacity: 0
+  magnification: 4
+  eyeRelief: 0.09
+  scopeOverlay: 1
+  overlayReticle: 0
+  aimRecoilScale: 0.55
+  verticalRecoil: 1
+  horizontalRecoil: 1
+  suppressor: 0
+  hiddenParts: []

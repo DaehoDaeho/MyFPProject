@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4810ee89f3d9212469d41da1518d7f85, type: 3}
+  m_Name: WPN_Akimbo
+  m_EditorClassIdentifier: 
+  id: akimbo
+  displayName: Dual Pistols
+  description: A pistol in each hand. Fast alternating fire, no attachments.
+  icon: {fileID: 21300000, guid: 1d691815c36c2304d9e04de1782e9fde, type: 3}
+  gunsmithPrefab: {fileID: 0}
+  fpsPrefab: {fileID: 5859356332203017533, guid: 57a46c1a1f7eafe49a0a1d046b422c18, type: 3}
+  baseStats:
+    damage: 35
+    range: 25
+    accuracy: 35
+    recoilControl: 40
+    handling: 80
+    mobility: 85
+  magazineCapacity: 30
+  customizable: 0
+  allowAim: 1
+  aimMode: 1
+  zoomMagnification: 1.3
+  zoomTilt: 22
+  aimSpreadMultiplier: 0.45
+  ironMagnification: 1.15
+  ironEyeRelief: 0.15
+  aimTime: 0.16
+  verticalKick: 1.5
+  horizontalKick: 0.7
+  climbPerShot: 0.03
+  recoilRecovery: 9
+  aimRecoilMultiplier: 0.8
+  shakeStrength: 0.65
+  fireSounds:
+  - {fileID: 8300000, guid: 29e9486c92ebc57408a46270bb1f6981, type: 3}
+  - {fileID: 8300000, guid: ac8247e48a7ce8748913d3018249aea8, type: 3}
+  - {fileID: 8300000, guid: a4e5c2c228193174c8bc85d822c8b18b, type: 3}
+  suppressedFireSounds: []
+  dryFireSound: {fileID: 8300000, guid: 2ddf093faaddfdf4c93674a247538777, type: 3}
+  magOutSound: {fileID: 8300000, guid: 195d47db1721f5b4397fe2b2aa59ef55, type: 3}
+  magInSound: {fileID: 8300000, guid: a13a707999a0f774b90a845373158e39, type: 3}
+  boltReleaseSound: {fileID: 8300000, guid: 425b3606dacbd624b83b8a89a8d29644, type: 3}
+  attachmentRemoveSound: {fileID: 0}
+  magOutTime: 0.33
+  magInTime: 0.95
+  boltReleaseTime: 1.28
+  reloadSoundCount: 2
+  fireVolume: 0.8
+  suppressedVolume: 0.55
+  slots: []
+  finishMaterials: []
+  finishes: []

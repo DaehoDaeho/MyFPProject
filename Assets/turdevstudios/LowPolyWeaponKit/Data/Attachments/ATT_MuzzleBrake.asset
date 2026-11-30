@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a832ad7044f325647ac6204e46387d43, type: 3}
+  m_Name: ATT_MuzzleBrake
+  m_EditorClassIdentifier: 
+  id: ATT_MuzzleBrake
+  displayName: Muzzle Brake
+  description: Side-ported brake that fights rearward recoil.
+  slot: 1
+  icon: {fileID: 21300000, guid: d8747fc19858f2a44a97475ebe708b57, type: 3}
+  equipSound: {fileID: 8300000, guid: 59e63b5ae1c74b149b9d5e1cac1e407b, type: 3}
+  prefab: {fileID: 6645924104117239200, guid: 8ea8afba8cac7754380a743e1a5e6b51, type: 3}
+  statModifiers:
+    damage: 0
+    range: 0
+    accuracy: 0
+    recoilControl: 12
+    handling: -3
+    mobility: 0
+  magazineCapacity: 0
+  magnification: 1
+  eyeRelief: 0.15
+  scopeOverlay: 0
+  overlayReticle: 0
+  aimRecoilScale: 1
+  verticalRecoil: 0.9
+  horizontalRecoil: 0.6
+  suppressor: 0
+  hiddenParts: []

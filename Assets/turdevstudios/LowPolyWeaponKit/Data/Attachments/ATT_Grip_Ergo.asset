@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a832ad7044f325647ac6204e46387d43, type: 3}
+  m_Name: ATT_Grip_Ergo
+  m_EditorClassIdentifier: 
+  id: ATT_Grip_Ergo
+  displayName: Ergonomic Grip
+  description: Finger-grooved grip with palm swell.
+  slot: 6
+  icon: {fileID: 21300000, guid: 2c7ccebb619702b458f116b621bd961e, type: 3}
+  equipSound: {fileID: 8300000, guid: c7d3f5ab97036b4488f2e4deeb550d63, type: 3}
+  prefab: {fileID: 3643301362402937443, guid: 689b7505ea3247745a79fe1d49682677, type: 3}
+  statModifiers:
+    damage: 0
+    range: 0
+    accuracy: 0
+    recoilControl: 3
+    handling: 3
+    mobility: 0
+  magazineCapacity: 0
+  magnification: 1
+  eyeRelief: 0.15
+  scopeOverlay: 0
+  overlayReticle: 0
+  aimRecoilScale: 1
+  verticalRecoil: 0.95
+  horizontalRecoil: 0.95
+  suppressor: 0
+  hiddenParts: []

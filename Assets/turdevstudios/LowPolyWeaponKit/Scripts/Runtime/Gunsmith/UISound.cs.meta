@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 238619b77f4bb324e97ec06259e6b8ca
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 421188
+  packageName: Low Poly Weapon Kit
+  packageVersion: 1.0
+  assetPath: Assets/turdevstudios/LowPolyWeaponKit/Scripts/Runtime/Gunsmith/UISound.cs
+  uploadId: 1029022

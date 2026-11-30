@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a832ad7044f325647ac6204e46387d43, type: 3}
+  m_Name: ATT_PistolLight
+  m_EditorClassIdentifier: 
+  id: ATT_PistolLight
+  displayName: Pistol Light
+  description: Compact weapon light.
+  slot: 2
+  icon: {fileID: 21300000, guid: 3a01c1d97e8a84f4faac9140a91ff3c6, type: 3}
+  equipSound: {fileID: 8300000, guid: 89875019d5cf1a24aaed841729428150, type: 3}
+  prefab: {fileID: 9194045719007444526, guid: f1d2895fe1133c84b87706f3d8540ca4, type: 3}
+  statModifiers:
+    damage: 0
+    range: 0
+    accuracy: 0
+    recoilControl: 0
+    handling: -3
+    mobility: 0
+  magazineCapacity: 0
+  magnification: 1
+  eyeRelief: 0.15
+  scopeOverlay: 0
+  overlayReticle: 0
+  aimRecoilScale: 1
+  verticalRecoil: 1
+  horizontalRecoil: 1
+  suppressor: 0
+  hiddenParts: []

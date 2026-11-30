@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a832ad7044f325647ac6204e46387d43, type: 3}
+  m_Name: ATT_Stock_Folding
+  m_EditorClassIdentifier: 
+  id: ATT_Stock_Folding
+  displayName: Folding Stock
+  description: Light skeleton stock with a folding hinge.
+  slot: 5
+  icon: {fileID: 21300000, guid: 3329b364f5db8ed4783baa121b5b8dcf, type: 3}
+  equipSound: {fileID: 8300000, guid: 2fadd89181cee6f449457a80a2db6a40, type: 3}
+  prefab: {fileID: 6394978521278053588, guid: 070760b2d6f974946b9cbd9b252068d9, type: 3}
+  statModifiers:
+    damage: 0
+    range: 0
+    accuracy: 0
+    recoilControl: -4
+    handling: 6
+    mobility: 4
+  magazineCapacity: 0
+  magnification: 1
+  eyeRelief: 0.15
+  scopeOverlay: 0
+  overlayReticle: 0
+  aimRecoilScale: 1
+  verticalRecoil: 1.12
+  horizontalRecoil: 1.1
+  suppressor: 0
+  hiddenParts:
+  - BufferTube
+  - CastleNut

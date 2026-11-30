@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a832ad7044f325647ac6204e46387d43, type: 3}
+  m_Name: ATT_Bipod
+  m_EditorClassIdentifier: 
+  id: ATT_Bipod
+  displayName: Folding Bipod
+  description: Folding bipod for supported fire.
+  slot: 2
+  icon: {fileID: 21300000, guid: d14e2153bdbdd3d41bfd076413383795, type: 3}
+  equipSound: {fileID: 8300000, guid: 89875019d5cf1a24aaed841729428150, type: 3}
+  prefab: {fileID: 8450931205072937340, guid: bd9915479d7082b49962e1b07cb4a0d4, type: 3}
+  statModifiers:
+    damage: 0
+    range: 0
+    accuracy: 4
+    recoilControl: 15
+    handling: -12
+    mobility: -6
+  magazineCapacity: 0
+  magnification: 1
+  eyeRelief: 0.15
+  scopeOverlay: 0
+  overlayReticle: 0
+  aimRecoilScale: 1
+  verticalRecoil: 0.8
+  horizontalRecoil: 0.8
+  suppressor: 0
+  hiddenParts: []

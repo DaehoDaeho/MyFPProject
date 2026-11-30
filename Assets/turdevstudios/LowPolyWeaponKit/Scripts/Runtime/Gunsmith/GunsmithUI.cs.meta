@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 6e929d41f07058b4caa2f6df3f145cc9
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 421188
+  packageName: Low Poly Weapon Kit
+  packageVersion: 1.0
+  assetPath: Assets/turdevstudios/LowPolyWeaponKit/Scripts/Runtime/Gunsmith/GunsmithUI.cs
+  uploadId: 1029022

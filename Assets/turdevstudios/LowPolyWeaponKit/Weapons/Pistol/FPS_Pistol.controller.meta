@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: d9db5067681786349bfd4f1c6a73811d
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 9100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 421188
+  packageName: Low Poly Weapon Kit
+  packageVersion: 1.0
+  assetPath: Assets/turdevstudios/LowPolyWeaponKit/Weapons/Pistol/FPS_Pistol.controller
+  uploadId: 1029022

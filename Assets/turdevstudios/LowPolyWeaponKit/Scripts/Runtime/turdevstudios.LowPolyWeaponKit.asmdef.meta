@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: f19e8f6fb81767644b896bfd97c22c80
+AssemblyDefinitionImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 421188
+  packageName: Low Poly Weapon Kit
+  packageVersion: 1.0
+  assetPath: Assets/turdevstudios/LowPolyWeaponKit/Scripts/Runtime/turdevstudios.LowPolyWeaponKit.asmdef
+  uploadId: 1029022
