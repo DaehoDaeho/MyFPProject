@@ -1,0 +1,29 @@
+using UnityEngine;
+
+public class EnemyHealth : MonoBehaviour
+{
+    [SerializeField, Min(1)] private int maxHealth = 100;
+
+    private int currentHealth;
+
+    private void Awake()
+    {
+        currentHealth = maxHealth;
+    }
+
+    public void TakeDamage(int amount)
+    {
+        if(currentHealth <= 0 || amount <= 0)
+        {
+            return;
+        }
+
+        currentHealth = Mathf.Max(0, currentHealth - amount);
+        Debug.Log(name + ": " + currentHealth + "/" + maxHealth);
+
+        if(currentHealth == 0)
+        {
+            Destroy(gameObject);
+        }
+    }
+}

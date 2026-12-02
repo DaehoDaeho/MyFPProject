@@ -1,3 +1,4 @@
+using Unity.Collections.LowLevel.Unsafe;
 using UnityEngine;
 
 public class FPSWeapon : MonoBehaviour
@@ -9,6 +10,8 @@ public class FPSWeapon : MonoBehaviour
     [SerializeField] private float shotRange = 12.0f;
     [SerializeField] private LayerMask hitLayers;
     [SerializeField] private Transform hitMarker;
+
+    [SerializeField, Min(1)] private int damage = 25;
 
     private void Awake()
     {
@@ -44,6 +47,12 @@ public class FPSWeapon : MonoBehaviour
 
             Debug.DrawRay(origin, direction * hit.distance, Color.green, 1.0f);
             Debug.Log("Hit: " + hit.collider.name);
+
+            EnemyHealth enemy = hit.collider.GetComponentInParent<EnemyHealth>();
+            if(enemy != null)
+            {
+                enemy.TakeDamage(damage);
+            }
         }
         else
         {
