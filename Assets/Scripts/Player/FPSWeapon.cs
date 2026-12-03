@@ -13,6 +13,8 @@ public class FPSWeapon : MonoBehaviour
 
     [SerializeField, Min(1)] private int damage = 25;
 
+    [SerializeField] private FPSShotEffects shotEffects;
+
     private void Awake()
     {
         hitMarker.gameObject.SetActive(false);
@@ -34,6 +36,11 @@ public class FPSWeapon : MonoBehaviour
 
     void Fire()
     {
+        if(shotEffects != null)
+        {
+            shotEffects.PlayFireEffects();
+        }
+
         Vector3 origin = aimOrigin.position;
         Vector3 direction = aimOrigin.forward;
 
@@ -52,6 +59,11 @@ public class FPSWeapon : MonoBehaviour
             if(enemy != null)
             {
                 enemy.TakeDamage(damage);
+            }
+
+            if(shotEffects != null)
+            {
+                shotEffects.PlayHitEffects(hit);
             }
         }
         else
