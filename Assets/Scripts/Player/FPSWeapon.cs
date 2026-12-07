@@ -1,5 +1,5 @@
-using Unity.Collections.LowLevel.Unsafe;
 using UnityEngine;
+using System.Collections;
 
 public class FPSWeapon : MonoBehaviour
 {
@@ -15,9 +15,18 @@ public class FPSWeapon : MonoBehaviour
 
     [SerializeField] private FPSShotEffects shotEffects;
 
+    [SerializeField, Min(1)] private int magazineSize = 30;
+    [SerializeField, Min(0)] private int reserveAmmo = 90;
+    [SerializeField, Min(0.1f)] private float reloadTime = 1.5f;
+    [SerializeField] private int currentAmmo;
+    [SerializeField] private bool isReloading;
+
     private void Awake()
     {
         hitMarker.gameObject.SetActive(false);
+
+        currentAmmo = magazineSize;
+        isReloading = false;
     }
 
     // Update is called once per frame
@@ -26,6 +35,13 @@ public class FPSWeapon : MonoBehaviour
         Vector3 direction = firePoint.forward * guideLength;
 
         Debug.DrawRay(firePoint.position, direction, Color.cyan);
+
+        if(Input.GetKeyDown(KeyCode.R) == true)
+        {
+            // 재장전 시도.
+            TryReload();
+            return;
+        }
 
         if(Input.GetMouseButtonDown(0) == true)
         {
@@ -36,6 +52,23 @@ public class FPSWeapon : MonoBehaviour
 
     void Fire()
     {
+        if(isReloading == true)
+        {
+            return;
+        }
+
+        if(currentAmmo <= 0)
+        {
+            if(shotEffects != null)
+            {
+                shotEffects.PlayEmptyEffects();
+            }
+
+            return;
+        }
+
+        currentAmmo--;
+
         if(shotEffects != null)
         {
             shotEffects.PlayFireEffects();
@@ -72,5 +105,34 @@ public class FPSWeapon : MonoBehaviour
             Debug.DrawRay(origin, direction * shotRange, Color.red, 1.0f);
             Debug.Log("Miss");
         }
+    }
+
+    void TryReload()
+    {
+        if(isReloading == true || currentAmmo >= magazineSize || reserveAmmo <= 0)
+        {
+            return;
+        }
+
+        isReloading = true;
+
+        if(shotEffects != null)
+        {
+            shotEffects.PlayReloadEffects();
+        }
+
+        StartCoroutine(ReloadRoutine());
+    }
+
+    IEnumerator ReloadRoutine()
+    {
+        yield return new WaitForSeconds(reloadTime);
+
+        int neededAmmo = magazineSize - currentAmmo;
+        int loadedAmmo = Mathf.Min(neededAmmo, reserveAmmo);
+        currentAmmo += loadedAmmo;
+        reserveAmmo -= loadedAmmo;
+
+        isReloading = false;
     }
 }

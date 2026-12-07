@@ -8,6 +8,11 @@ public class FPSShotEffects : MonoBehaviour
     [SerializeField] private AudioClip fireClip;
     [SerializeField] private AudioClip impactClip;
 
+    [SerializeField] private AudioClip emptyClip;
+    [SerializeField] private AudioClip reloadClip;
+    [SerializeField] private Animator reloadAnimator;
+
+
     public void PlayFireEffects()
     {
         if(muzzleFlash != null)
@@ -20,6 +25,11 @@ public class FPSShotEffects : MonoBehaviour
         if(audioSource != null && fireClip != null)
         {
             audioSource.PlayOneShot(fireClip);
+        }
+
+        if(reloadAnimator != null)
+        {
+            reloadAnimator.SetTrigger("Fire");
         }
     }
 
@@ -36,6 +46,27 @@ public class FPSShotEffects : MonoBehaviour
         if(impactClip != null)
         {
             AudioSource.PlayClipAtPoint(impactClip, position, 0.8f);
+        }
+    }
+
+    public void PlayEmptyEffects()
+    {
+        if(audioSource != null && emptyClip != null)
+        {
+            audioSource.PlayOneShot(emptyClip);
+        }
+    }
+
+    public void PlayReloadEffects()
+    {
+        if(audioSource != null && reloadClip != null)
+        {
+            audioSource.PlayOneShot(reloadClip);
+        }
+
+        if(reloadAnimator != null)
+        {
+            reloadAnimator.SetTrigger("Reload");
         }
     }
 }
