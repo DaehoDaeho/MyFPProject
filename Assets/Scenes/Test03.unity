@@ -911,6 +911,11 @@ MonoBehaviour:
   weapon: {fileID: 1546299441}
   ammoText: {fileID: 1982987958}
   statusText: {fileID: 1110216399}
+  crosshairRoot: {fileID: 1640339192}
+  leftArm: {fileID: 1281890484}
+  rightArm: {fileID: 903187693}
+  topArm: {fileID: 321469120}
+  bottomArm: {fileID: 1572734914}
 --- !u!114 &1285574456
 MonoBehaviour:
   m_ObjectHideFlags: 0
