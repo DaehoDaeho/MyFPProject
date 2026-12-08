@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using System;
 
 public class FPSWeapon : MonoBehaviour
 {
@@ -21,12 +22,23 @@ public class FPSWeapon : MonoBehaviour
     [SerializeField] private int currentAmmo;
     [SerializeField] private bool isReloading;
 
+    public int CurrentAmmo => currentAmmo;
+    public int ReserveAmmo => reserveAmmo;
+    public bool IsReloading => isReloading;
+
+    public event Action WeaponStateChanged;
+
     private void Awake()
     {
         hitMarker.gameObject.SetActive(false);
 
         currentAmmo = magazineSize;
         isReloading = false;
+    }
+
+    private void Start()
+    {
+        WeaponStateChanged?.Invoke();
     }
 
     // Update is called once per frame
@@ -68,6 +80,8 @@ public class FPSWeapon : MonoBehaviour
         }
 
         currentAmmo--;
+
+        WeaponStateChanged?.Invoke();
 
         if(shotEffects != null)
         {
@@ -116,6 +130,8 @@ public class FPSWeapon : MonoBehaviour
 
         isReloading = true;
 
+        WeaponStateChanged?.Invoke();
+
         if(shotEffects != null)
         {
             shotEffects.PlayReloadEffects();
@@ -134,5 +150,14 @@ public class FPSWeapon : MonoBehaviour
         reserveAmmo -= loadedAmmo;
 
         isReloading = false;
+
+        WeaponStateChanged?.Invoke();
+    }
+
+    private void OnDisable()
+    {
+        StopAllCoroutines();
+        isReloading = false;
+        WeaponStateChanged?.Invoke();
     }
 }
