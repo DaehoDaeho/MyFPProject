@@ -616,6 +616,7 @@ GameObject:
   - component: {fileID: 7992926153586930279}
   - component: {fileID: -4744325677131753188}
   - component: {fileID: -2384791878940605194}
+  - component: {fileID: 784930755409511531}
   m_Layer: 9
   m_Name: Enemy
   m_TagString: Enemy
@@ -714,6 +715,25 @@ MonoBehaviour:
   player: {fileID: 0}
   pathInterval: 0.25
   agent: {fileID: -4744325677131753188}
+  meleeAttack: {fileID: 784930755409511531}
+--- !u!114 &784930755409511531
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2512265893942520317}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b553eedc3c1c5c4e9f41247f7bfcef1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damage: 10
+  attackRange: 2
+  attackInterval: 1.5
+  wallLayers:
+    serializedVersion: 2
+    m_Bits: 128
 --- !u!1 &2635275683031394671
 GameObject:
   m_ObjectHideFlags: 0

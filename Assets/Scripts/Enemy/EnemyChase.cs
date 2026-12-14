@@ -7,6 +7,8 @@ public class EnemyChase : MonoBehaviour
     [SerializeField] private float pathInterval = 0.25f;
     [SerializeField] NavMeshAgent agent;
 
+    [SerializeField] private EnemyMeleeAttack meleeAttack;
+
     private float nextPathTime;
 
     private void Start()
@@ -28,6 +30,21 @@ public class EnemyChase : MonoBehaviour
             agent.ResetPath();
             agent.isStopped = true;
             return;
+        }
+
+        if(meleeAttack.CanReachPlayer(player) == true)
+        {
+            agent.ResetPath();
+            agent.isStopped = true;
+
+            meleeAttack.TryAttack(player);
+            return;
+        }
+
+        if(agent.isStopped == true)
+        {
+            agent.isStopped = false;
+            nextPathTime = Time.time;
         }
 
         if(agent.pathPending || Time.time < nextPathTime)
