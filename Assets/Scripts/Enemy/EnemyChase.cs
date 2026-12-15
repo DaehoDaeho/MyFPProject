@@ -3,11 +3,19 @@ using UnityEngine.AI;
 
 public class EnemyChase : MonoBehaviour
 {
+    enum EnemyState
+    {
+        Idle, Chase, Attack, Dead
+    }
+
     [SerializeField] private PlayerHealth player;
     [SerializeField] private float pathInterval = 0.25f;
     [SerializeField] NavMeshAgent agent;
 
     [SerializeField] private EnemyMeleeAttack meleeAttack;
+
+    [SerializeField] private float wakeRange = 15.0f;
+    [SerializeField] private EnemyState currentState = EnemyState.Idle;
 
     private float nextPathTime;
 
@@ -27,34 +35,117 @@ public class EnemyChase : MonoBehaviour
 
         if(player != null && player.IsDead == true)
         {
-            agent.ResetPath();
-            agent.isStopped = true;
+            // Idle 상태로 전환.
+            enabled = false;
             return;
         }
 
-        if(meleeAttack.CanReachPlayer(player) == true)
+        switch(currentState)
         {
-            agent.ResetPath();
-            agent.isStopped = true;
+            case EnemyState.Idle:
+                {
+                    // 갱신 처리.
+                    UpdateIdle();
+                }
+                break;
 
-            meleeAttack.TryAttack(player);
+            case EnemyState.Chase:
+                {
+                    // 갱선 처리.
+                    UpdateChase();
+                }
+                break;
+
+            case EnemyState.Attack:
+                {
+                    // 갱신 처리.
+                    UpdateAttack();
+                }
+                break;
+
+            case EnemyState.Dead:
+                break;
+        }
+    }
+
+    void UpdateIdle()
+    {
+        float distance = Vector3.Distance(transform.position, player.transform.position);
+
+        if(distance <= wakeRange)
+        {
+            // 추적 상태로 전환.
+            ChangeState(EnemyState.Chase);
+        }
+    }
+
+    void UpdateChase()
+    {
+        if (meleeAttack.CanReachPlayer(player) == true)
+        {
+            // 공격 상태로 전환.
+            ChangeState(EnemyState.Attack);
             return;
         }
 
-        if(agent.isStopped == true)
+        Vector3 goal = player.transform.position;
+        // 경로 갱신.
+        UpdatePath(goal);
+    }
+
+    void UpdateAttack()
+    {
+        if (meleeAttack.CanReachPlayer(player) == false)
         {
-            agent.isStopped = false;
-            nextPathTime = Time.time;
+            // 추적 상태로 전환.
+            ChangeState(EnemyState.Chase);
+            return;
         }
 
-        if(agent.pathPending || Time.time < nextPathTime)
+        meleeAttack.TryAttack(player);
+    }
+
+    void UpdatePath(Vector3 goal)
+    {
+        if (agent.pathPending || Time.time < nextPathTime)
         {
             return;
         }
 
         nextPathTime = Time.time + pathInterval;
 
-        Vector3 goal = player.transform.position;
         agent.SetDestination(goal);
+    }
+
+    void ChangeState(EnemyState nextState)
+    {
+        if(currentState == nextState)
+        {
+            return;
+        }
+
+        currentState = nextState;
+
+        if(agent == null || agent.isOnNavMesh == false)
+        {
+            return;
+        }
+
+        if(nextState == EnemyState.Chase)
+        {
+            agent.isStopped = false;
+            nextPathTime = Time.time;
+        }
+        else
+        {
+            agent.ResetPath();
+            agent.isStopped = true;
+        }
+    }
+
+    public void Die()
+    {
+        ChangeState(EnemyState.Dead);
+        enabled = false;
     }
 }

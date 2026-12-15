@@ -23,6 +23,12 @@ public class EnemyHealth : MonoBehaviour
 
         if(currentHealth == 0)
         {
+            EnemyChase chase = GetComponent<EnemyChase>();
+            if(chase != null)
+            {
+                chase.Die();
+            }
+
             Destroy(gameObject);
         }
     }
