@@ -17,6 +17,8 @@ public class EnemyChase : MonoBehaviour
     [SerializeField] private float wakeRange = 15.0f;
     [SerializeField] private EnemyState currentState = EnemyState.Idle;
 
+    [SerializeField] private Animator animator;
+
     private float nextPathTime;
 
     private void Start()
@@ -66,6 +68,8 @@ public class EnemyChase : MonoBehaviour
             case EnemyState.Dead:
                 break;
         }
+
+        animator.SetBool("Moving", currentState == EnemyState.Chase && agent.velocity.sqrMagnitude > 0.01f);
     }
 
     void UpdateIdle()
@@ -102,6 +106,11 @@ public class EnemyChase : MonoBehaviour
             return;
         }
 
+        Vector3 direction = player.transform.position - transform.position;
+        direction.y = 0.0f;
+        Quaternion rotation = Quaternion.LookRotation(direction.normalized);
+        transform.rotation = rotation;
+
         meleeAttack.TryAttack(player);
     }
 
@@ -126,6 +135,21 @@ public class EnemyChase : MonoBehaviour
 
         currentState = nextState;
 
+        if(nextState != EnemyState.Attack && meleeAttack != null)
+        {
+            meleeAttack.FinishAttack();
+        }
+
+        if(animator != null)
+        {
+            if(nextState != EnemyState.Chase)
+            {
+                animator.SetBool("Moving", false);
+            }
+
+            animator.SetBool("Dead", nextState == EnemyState.Dead);
+        }
+
         if(agent == null || agent.isOnNavMesh == false)
         {
             return;
@@ -146,6 +170,12 @@ public class EnemyChase : MonoBehaviour
     public void Die()
     {
         ChangeState(EnemyState.Dead);
+
+        if(agent != null)
+        {
+            agent.enabled = false;
+        }
+
         enabled = false;
     }
 }

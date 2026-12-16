@@ -617,6 +617,8 @@ GameObject:
   - component: {fileID: -4744325677131753188}
   - component: {fileID: -2384791878940605194}
   - component: {fileID: 784930755409511531}
+  - component: {fileID: -3171160670217044693}
+  - component: {fileID: 7650747766408225235}
   m_Layer: 9
   m_Name: Enemy
   m_TagString: Enemy
@@ -678,6 +680,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 100
+  deathDelay: 5
 --- !u!195 &-4744325677131753188
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -716,6 +719,9 @@ MonoBehaviour:
   pathInterval: 0.25
   agent: {fileID: -4744325677131753188}
   meleeAttack: {fileID: 784930755409511531}
+  wakeRange: 15
+  currentState: 0
+  animator: {fileID: 7650747766408225235}
 --- !u!114 &784930755409511531
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -734,6 +740,42 @@ MonoBehaviour:
   wallLayers:
     serializedVersion: 2
     m_Bits: 128
+  animator: {fileID: 7650747766408225235}
+--- !u!114 &-3171160670217044693
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2512265893942520317}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 498e4ebb25b545b43b8ae5e97b1865c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  meleeAttack: {fileID: 784930755409511531}
+--- !u!95 &7650747766408225235
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2512265893942520317}
+  m_Enabled: 1
+  m_Avatar: {fileID: 9000000, guid: 36078ab0369161e49a29d349ae3e0739, type: 3}
+  m_Controller: {fileID: 9100000, guid: 2002f888f79753349a0328e819060690, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &2635275683031394671
 GameObject:
   m_ObjectHideFlags: 0

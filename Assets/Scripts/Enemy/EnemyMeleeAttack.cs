@@ -8,6 +8,12 @@ public class EnemyMeleeAttack : MonoBehaviour
     [SerializeField] private float attackInterval = 1.5f;
     [SerializeField] private LayerMask wallLayers;
 
+    [SerializeField] private Animator animator;
+
+    private bool isAttacking;
+    private bool hitPending;
+    private PlayerHealth target;
+
     private float nextAttackTime;
 
     public bool CanReachPlayer(PlayerHealth player)
@@ -27,13 +33,46 @@ public class EnemyMeleeAttack : MonoBehaviour
 
     public void TryAttack(PlayerHealth player)
     {
-        if(player.IsDead == true || Time.time < nextAttackTime)
+        if(player.IsDead == true || Time.time < nextAttackTime || isAttacking == true || animator == null || animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.Attack") == true)
         {
             return;
         }
 
         nextAttackTime = Time.time + attackInterval;
 
-        player.TakeDamage(damage);
+        target = player;
+        isAttacking = true;
+        hitPending = true;
+
+        animator.SetBool("Attacking", true);
+    }
+
+    public void ApplyHit()
+    {
+        if(isAttacking == false || hitPending == false)
+        {
+            return;
+        }
+
+        hitPending = false;
+
+        if(target == null || target.IsDead == true || CanReachPlayer(target) == false)
+        {
+            return;
+        }
+
+        target.TakeDamage(damage);
+    }
+
+    public void FinishAttack()
+    {
+        isAttacking = false;
+        hitPending = false;
+        target = null;
+
+        if(animator != null)
+        {
+            animator.SetBool("Attacking", false);
+        }
     }
 }

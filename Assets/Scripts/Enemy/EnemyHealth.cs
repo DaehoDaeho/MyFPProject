@@ -3,6 +3,7 @@ using UnityEngine;
 public class EnemyHealth : MonoBehaviour
 {
     [SerializeField, Min(1)] private int maxHealth = 100;
+    [SerializeField] private float deathDelay = 5.0f;
 
     private int currentHealth;
 
@@ -27,9 +28,14 @@ public class EnemyHealth : MonoBehaviour
             if(chase != null)
             {
                 chase.Die();
-            }
 
-            Destroy(gameObject);
+                foreach(Collider col in GetComponentsInChildren<Collider>())
+                {
+                    col.enabled = false;
+                }
+
+                Destroy(gameObject, deathDelay);
+            }
         }
     }
 }
