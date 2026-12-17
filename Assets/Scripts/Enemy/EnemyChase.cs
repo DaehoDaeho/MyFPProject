@@ -19,6 +19,8 @@ public class EnemyChase : MonoBehaviour
 
     [SerializeField] private Animator animator;
 
+    [SerializeField] private EnemySight sight;
+
     private float nextPathTime;
 
     private void Start()
@@ -74,9 +76,8 @@ public class EnemyChase : MonoBehaviour
 
     void UpdateIdle()
     {
-        float distance = Vector3.Distance(transform.position, player.transform.position);
-
-        if(distance <= wakeRange)
+        // 시야각 계산, 벽 체크.
+        if(sight.CanDetectPlayer(player.transform.position, wakeRange) == true)
         {
             // 추적 상태로 전환.
             ChangeState(EnemyState.Chase);

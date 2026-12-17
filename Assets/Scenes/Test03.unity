@@ -15926,7 +15926,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2177103732112275655, guid: 2f05d47094235b042947c1672b8400be, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.7071068
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2177103732112275655, guid: 2f05d47094235b042947c1672b8400be, type: 3}
       propertyPath: m_LocalRotation.x
@@ -15934,11 +15934,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2177103732112275655, guid: 2f05d47094235b042947c1672b8400be, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.7071068
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2177103732112275655, guid: 2f05d47094235b042947c1672b8400be, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2177103732112275655, guid: 2f05d47094235b042947c1672b8400be, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -15946,7 +15946,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2177103732112275655, guid: 2f05d47094235b042947c1672b8400be, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 270
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2177103732112275655, guid: 2f05d47094235b042947c1672b8400be, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -18889,7 +18889,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7595498222790231140}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: 0.7071068, z: -0, w: -0.7071068}
   m_LocalPosition: {x: -13.11, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -18897,7 +18897,7 @@ Transform:
   - {fileID: 5371444135565696127}
   - {fileID: 3347057449042181706}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 270, z: 0}
 --- !u!4 &7146129108951154200
 Transform:
   m_ObjectHideFlags: 0
@@ -19329,6 +19329,7 @@ GameObject:
   - component: {fileID: 7595498222790231143}
   - component: {fileID: 7595498222790231142}
   - component: {fileID: 7595498222790231141}
+  - component: {fileID: 7595498222790231147}
   m_Layer: 9
   m_Name: Ely By K.Atienza
   m_TagString: Untagged
@@ -19387,6 +19388,7 @@ MonoBehaviour:
   wakeRange: 15
   currentState: 0
   animator: {fileID: 3801984885443806372}
+  sight: {fileID: 7595498222790231147}
 --- !u!195 &7595498222790231144
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -19446,6 +19448,22 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &7595498222790231147
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7595498222790231140}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2260664c0ed134b408e61a9f4962be02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  viewAngle: 90
+  wallLayers:
+    serializedVersion: 2
+    m_Bits: 128
 --- !u!4 &7633822415226396075
 Transform:
   m_ObjectHideFlags: 0
