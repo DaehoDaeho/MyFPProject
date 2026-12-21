@@ -10,6 +10,8 @@ public class EnemyMeleeAttack : MonoBehaviour
 
     [SerializeField] private Animator animator;
 
+    [SerializeField] private EnemyRangedAttack ranged;
+
     private bool isAttacking;
     private bool hitPending;
     private PlayerHealth target;
@@ -33,6 +35,11 @@ public class EnemyMeleeAttack : MonoBehaviour
 
     public void TryAttack(PlayerHealth player)
     {
+        if(ranged != null)
+        {
+            ranged.Face(player);
+        }
+
         if(player.IsDead == true || Time.time < nextAttackTime || isAttacking == true || animator == null || animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.Attack") == true)
         {
             return;
@@ -58,6 +65,12 @@ public class EnemyMeleeAttack : MonoBehaviour
 
         if(target == null || target.IsDead == true || CanReachPlayer(target) == false)
         {
+            return;
+        }
+
+        if(ranged != null)
+        {
+            ranged.Fire(target, damage);
             return;
         }
 
