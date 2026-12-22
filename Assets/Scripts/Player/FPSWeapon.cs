@@ -92,7 +92,7 @@ public class FPSWeapon : MonoBehaviour
         Vector3 direction = aimOrigin.forward;
 
         RaycastHit hit;
-        bool isHit = Physics.Raycast(origin, direction, out hit, shotRange, hitLayers, QueryTriggerInteraction.Ignore);
+        bool isHit = Physics.Raycast(origin, direction, out hit, shotRange, hitLayers, QueryTriggerInteraction.Collide);
 
         if (isHit == true)
         {
@@ -105,7 +105,14 @@ public class FPSWeapon : MonoBehaviour
             EnemyHealth enemy = hit.collider.GetComponentInParent<EnemyHealth>();
             if(enemy != null)
             {
-                enemy.TakeDamage(damage);
+                EnemyHitbox hitbox = hit.collider.GetComponent<EnemyHitbox>();
+                int actualDamage = damage;
+                if(hitbox != null)
+                {
+                    actualDamage = hitbox.CalculateDamage(damage);
+                }
+
+                enemy.TakeDamage(actualDamage);
             }
 
             if(shotEffects != null)

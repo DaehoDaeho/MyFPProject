@@ -835,7 +835,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2512265893942520317, guid: 2f05d47094235b042947c1672b8400be, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2310,7 +2310,7 @@ MonoBehaviour:
   shotRange: 12
   hitLayers:
     serializedVersion: 2
-    m_Bits: 640
+    m_Bits: 1152
   hitMarker: {fileID: 593592615}
   damage: 25
   shotEffects: {fileID: 1546299442}
@@ -11544,6 +11544,10 @@ PrefabInstance:
     - target: {fileID: 2831221765428417143, guid: a53e4783e94c9844a8dba36d6303c789, type: 3}
       propertyPath: m_Name
       value: EnemyRanged
+      objectReference: {fileID: 0}
+    - target: {fileID: 2831221765428417143, guid: a53e4783e94c9844a8dba36d6303c789, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3170909747088410829, guid: a53e4783e94c9844a8dba36d6303c789, type: 3}
       propertyPath: m_LocalPosition.x
