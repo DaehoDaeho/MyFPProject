@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class FPSShotEffects : MonoBehaviour
 {
-    [SerializeField] private ParticleSystem muzzleFlash;
+    [SerializeField] private ParticleSystem[] muzzleFlash;
     [SerializeField] private ParticleSystem impactPrefab;
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip fireClip;
@@ -15,11 +15,14 @@ public class FPSShotEffects : MonoBehaviour
 
     public void PlayFireEffects()
     {
-        if(muzzleFlash != null)
+        for(int i=0; i<muzzleFlash.Length; i++)
         {
-            muzzleFlash.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            if (muzzleFlash[i] != null)
+            {
+                muzzleFlash[i].Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
 
-            muzzleFlash.Play(true);
+                muzzleFlash[i].Play(true);
+            }
         }
 
         if(audioSource != null && fireClip != null)

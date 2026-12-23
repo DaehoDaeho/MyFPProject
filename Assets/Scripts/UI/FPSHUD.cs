@@ -109,4 +109,25 @@ public class FPSHUD : MonoBehaviour
         bottomArm.rectTransform.anchoredPosition = 
             new Vector2(0f, -armOffset);
     }
+
+    public void SetWeapon(FPSWeapon newWeapon)
+    {
+        if(newWeapon == null || newWeapon == weapon)
+        {
+            return;
+        }
+
+        if(weapon != null)
+        {
+            weapon.WeaponStateChanged -= Refresh;
+        }
+
+        weapon = newWeapon;
+
+        if(isActiveAndEnabled == true)
+        {
+            weapon.WeaponStateChanged += Refresh;
+            Refresh();
+        }
+    }
 }

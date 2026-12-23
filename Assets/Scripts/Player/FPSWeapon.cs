@@ -19,6 +19,9 @@ public class FPSWeapon : MonoBehaviour
     [SerializeField, Min(1)] private int magazineSize = 30;
     [SerializeField, Min(0)] private int reserveAmmo = 90;
     [SerializeField, Min(0.1f)] private float reloadTime = 1.5f;
+
+    [SerializeField, Min(1)] private int decreaseCount = 1;
+
     [SerializeField] private int currentAmmo;
     [SerializeField] private bool isReloading;
 
@@ -79,7 +82,7 @@ public class FPSWeapon : MonoBehaviour
             return;
         }
 
-        currentAmmo--;
+        currentAmmo -= decreaseCount;
 
         WeaponStateChanged?.Invoke();
 
