@@ -4,6 +4,9 @@ public class Day03FpsLook : MonoBehaviour
 {
     [SerializeField] private Transform cameraPivot;
     [SerializeField, Min(0.01f)] private float lookSensitivity = 2.0f;
+
+    [SerializeField, Range(0.1f, 1.0f)] private float aimSensitivityMultiplier = 0.5f;
+
     [SerializeField] private float pitchLimit = 80.0f;
 
     private float yaw;
@@ -48,8 +51,14 @@ public class Day03FpsLook : MonoBehaviour
         float mouseX = Input.GetAxis("Mouse X");
         float mouseY = Input.GetAxis("Mouse Y");
 
-        yaw += mouseX * lookSensitivity;
-        pitch -= mouseY * lookSensitivity;
+        float sensitivity = lookSensitivity;
+        if(Input.GetMouseButton(1) == true)
+        {
+            sensitivity *= aimSensitivityMultiplier;
+        }
+
+        yaw += mouseX * sensitivity;
+        pitch -= mouseY * sensitivity;
         pitch = Mathf.Clamp(pitch, -pitchLimit, pitchLimit);
 
         transform.rotation = Quaternion.Euler(0.0f, yaw, 0.0f);

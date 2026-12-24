@@ -270,6 +270,37 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 320, y: 36}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &60363320
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 60363321}
+  m_Layer: 0
+  m_Name: RifleAimPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &60363321
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 60363320}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.07, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1571534500}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &67147084
 GameObject:
   m_ObjectHideFlags: 0
@@ -5453,6 +5484,37 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!1 &306052227
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 306052228}
+  m_Layer: 0
+  m_Name: PistolAimPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &306052228
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 306052227}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.07, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1571534500}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &321469118
 GameObject:
   m_ObjectHideFlags: 0
@@ -6806,6 +6868,7 @@ GameObject:
   - component: {fileID: 1287437576}
   - component: {fileID: 1287437575}
   - component: {fileID: 1287437574}
+  - component: {fileID: 1287437577}
   m_Layer: 0
   m_Name: WeaponRoot (1)
   m_TagString: Untagged
@@ -6976,6 +7039,23 @@ MonoBehaviour:
   decreaseCount: 1
   currentAmmo: 0
   isReloading: 0
+--- !u!114 &1287437577
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1287437572}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 221d3202366888b469ceb7d4edea4117, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  aimPoint: {fileID: 306052228}
+  viewCamera: {fileID: 354345990}
+  aimFOV: 45
+  moveSpeed: 2
+  fovSpeed: 90
 --- !u!1 &1287656394
 GameObject:
   m_ObjectHideFlags: 0
@@ -7605,6 +7685,7 @@ GameObject:
   - component: {fileID: 1546299441}
   - component: {fileID: 1546299443}
   - component: {fileID: 1546299442}
+  - component: {fileID: 1546299444}
   m_Layer: 0
   m_Name: WeaponRoot
   m_TagString: Untagged
@@ -7775,6 +7856,23 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1546299444
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1546299439}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 221d3202366888b469ceb7d4edea4117, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  aimPoint: {fileID: 60363321}
+  viewCamera: {fileID: 354345990}
+  aimFOV: 45
+  moveSpeed: 2
+  fovSpeed: 90
 --- !u!1 &1571534499
 GameObject:
   m_ObjectHideFlags: 0
@@ -7808,6 +7906,9 @@ Transform:
   - {fileID: 1546299440}
   - {fileID: 1287437573}
   - {fileID: 1641409216}
+  - {fileID: 60363321}
+  - {fileID: 306052228}
+  - {fileID: 1832004943}
   m_Father: {fileID: 354345991}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1571534501
@@ -7955,6 +8056,7 @@ GameObject:
   - component: {fileID: 1641409219}
   - component: {fileID: 1641409218}
   - component: {fileID: 1641409217}
+  - component: {fileID: 1641409220}
   m_Layer: 0
   m_Name: WeaponRoot (2)
   m_TagString: Untagged
@@ -8126,6 +8228,23 @@ MonoBehaviour:
   decreaseCount: 2
   currentAmmo: 0
   isReloading: 0
+--- !u!114 &1641409220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1641409215}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 221d3202366888b469ceb7d4edea4117, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  aimPoint: {fileID: 1832004943}
+  viewCamera: {fileID: 354345990}
+  aimFOV: 45
+  moveSpeed: 2
+  fovSpeed: 90
 --- !u!1 &1782737854
 GameObject:
   m_ObjectHideFlags: 0
@@ -8234,6 +8353,37 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1832004942
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1832004943}
+  m_Layer: 0
+  m_Name: AkimboAimPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1832004943
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1832004942}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -0.1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1571534500}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1892932202
 GameObject:
@@ -13895,6 +14045,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cameraPivot: {fileID: 779849154}
   lookSensitivity: 2
+  aimSensitivityMultiplier: 0.5
   pitchLimit: 80
 --- !u!143 &1970571237
 CharacterController:
