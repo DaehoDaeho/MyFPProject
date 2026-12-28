@@ -25,6 +25,8 @@ public class FPSWeapon : MonoBehaviour
     [SerializeField] private int currentAmmo;
     [SerializeField] private bool isReloading;
 
+    [SerializeField] private FPSWeaponRecoil recoil;
+
     public int CurrentAmmo => currentAmmo;
     public int ReserveAmmo => reserveAmmo;
     public bool IsReloading => isReloading;
@@ -94,6 +96,11 @@ public class FPSWeapon : MonoBehaviour
         Vector3 origin = aimOrigin.position;
         Vector3 direction = aimOrigin.forward;
 
+        if(recoil != null && recoil.isActiveAndEnabled == true)
+        {
+            direction = recoil.GetShotDirection(aimOrigin);
+        }
+
         RaycastHit hit;
         bool isHit = Physics.Raycast(origin, direction, out hit, shotRange, hitLayers, QueryTriggerInteraction.Collide);
 
@@ -128,6 +135,11 @@ public class FPSWeapon : MonoBehaviour
             hitMarker.gameObject.SetActive(false);
             Debug.DrawRay(origin, direction * shotRange, Color.red, 1.0f);
             Debug.Log("Miss");
+        }
+
+        if(recoil != null && recoil.isActiveAndEnabled == true)
+        {
+            recoil.PlayRecoil();
         }
     }
 
