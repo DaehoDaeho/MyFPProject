@@ -29,9 +29,17 @@ public class EnemyHealth : MonoBehaviour
             {
                 chase.Die();
 
-                foreach(Collider col in GetComponentsInChildren<Collider>())
+                EnemyRagdoll ragdoll = GetComponent<EnemyRagdoll>();
+                if(ragdoll != null)
                 {
-                    col.enabled = false;
+                    ragdoll.EnagleRagdoll();
+                }
+                else
+                {
+                    foreach (Collider col in GetComponentsInChildren<Collider>())
+                    {
+                        col.enabled = false;
+                    }
                 }
 
                 Destroy(gameObject, deathDelay);
